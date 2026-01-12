@@ -1,0 +1,730 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { FaLeaf, FaShieldAlt, FaCertificate, FaTruck, FaChevronLeft, FaChevronRight, FaHeart, FaStar, FaUsers, FaAward, FaCheckCircle } from 'react-icons/fa';
+
+const Home = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [hoveredBenefit, setHoveredBenefit] = useState(null);
+  const scrollContainerRef = useRef(null);
+
+  const slides = [
+    {
+      title: "Pure Organic Honey",
+      subtitle: "From Nature to You",
+      description: "100% Natural, Lab-Tested, and Certified Organic Honey. No additives, no preservatives - just pure goodness from the hive.",
+      image: "https://images.pexels.com/photos/4022090/pexels-photo-4022090.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800",
+      bgGradient: "from-amber-50 via-orange-50 to-yellow-100",
+      features: ["🍯 100% Pure & Natural", "🏆 FSSAI Certified", "🌿 Pesticide Free", "⚡ Rich in Antioxidants"],
+      price: "Starting from ₹249",
+      badge: "Best Seller"
+    },
+    {
+      title: "Pure Forest Honey",
+      subtitle: "Wild & Natural",
+      description: "Collected from deep forest hives, rich in natural enzymes and minerals. Experience the authentic taste of wilderness.",
+      image: "https://images.pexels.com/photos/5946075/pexels-photo-5946075.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800",
+      bgGradient: "from-emerald-50 via-teal-50 to-cyan-100",
+      features: ["🌲 Wild Forest Source", "💪 High Enzyme Content", "🍂 Dark & Rich Flavor", "✨ Natural Minerals"],
+      price: "Starting from ₹349",
+      badge: "Premium"
+    },
+    {
+      title: "Premium Raw Honey",
+      subtitle: "Unfiltered & Unpasteurized",
+      description: "Straight from the hive to your table. Packed with antioxidants, vitamins, and natural goodness.",
+      image: "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800",
+      bgGradient: "from-rose-50 via-pink-50 to-fuchsia-100",
+      features: ["🥇 Unprocessed Raw Honey", "🌺 Contains Pollen", "💎 Maximum Nutrients", "🔥 No Heat Treatment"],
+      price: "Starting from ₹299",
+      badge: "Raw & Pure"
+    },
+    {
+      title: "Tulsi Infused Honey",
+      subtitle: "Immunity Booster",
+      description: "Combined power of pure honey and holy basil. Perfect for boosting immunity and overall wellness.",
+      image: "https://images.pexels.com/photos/3622479/pexels-photo-3622479.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800",
+      bgGradient: "from-violet-50 via-purple-50 to-indigo-100",
+      features: ["🌿 Holy Basil Infused", "🛡️ Immunity Booster", "💚 Anti-inflammatory", "🍃 Stress Relief"],
+      price: "Starting from ₹399",
+      badge: "Health Special"
+    }
+  ];
+
+  // Health Benefits Data with detailed information
+  const healthBenefits = [
+    {
+      id: 1,
+      icon: "💪",
+      title: "Boosts Immunity",
+      description: "Rich in antioxidants and antibacterial properties that strengthen your immune system and protect against infections.",
+      gradient: "from-honey-50 to-orange-50",
+      iconGradient: "from-honey-500 to-orange-500",
+      textColor: "text-honey-700",
+      hoverTextColor: "text-honey-800",
+      hoverBorder: "hover:border-honey-300",
+      linkColor: "text-honey-600",
+      detailedInfo: {
+        keyPoints: ["Contains powerful antioxidants", "Natural antibacterial properties", "Rich in vitamins & minerals"],
+        benefits: ["Fights cold & flu", "Reduces allergies", "Strengthens white blood cells"],
+        howToUse: "Take 1 tablespoon daily on empty stomach"
+      }
+    },
+    {
+      id: 2,
+      icon: "🌿",
+      title: "Improves Digestion",
+      description: "Natural enzymes and prebiotics promote healthy gut bacteria, aid digestion, and soothe stomach issues.",
+      gradient: "from-organic-50 to-green-50",
+      iconGradient: "from-organic-500 to-green-500",
+      textColor: "text-organic-700",
+      hoverTextColor: "text-organic-800",
+      hoverBorder: "hover:border-green-300",
+      linkColor: "text-organic-600",
+      detailedInfo: {
+        keyPoints: ["Natural digestive enzymes", "Prebiotic properties", "Soothes inflammation"],
+        benefits: ["Relieves acid reflux", "Prevents ulcers", "Improves nutrient absorption"],
+        howToUse: "Mix with warm water before meals"
+      }
+    },
+    {
+      id: 3,
+      icon: "⚡",
+      title: "Natural Energy Source",
+      description: "Natural sugars provide instant and sustained energy without the crash of refined sugars.",
+      gradient: "from-amber-50 to-yellow-50",
+      iconGradient: "from-amber-500 to-yellow-500",
+      textColor: "text-amber-700",
+      hoverTextColor: "text-amber-800",
+      hoverBorder: "hover:border-yellow-300",
+      linkColor: "text-amber-600",
+      detailedInfo: {
+        keyPoints: ["Natural fructose & glucose", "Quick absorption", "Sustained energy release"],
+        benefits: ["Boosts athletic performance", "Reduces fatigue", "Enhances mental clarity"],
+        howToUse: "Consume before workouts or activities"
+      }
+    },
+    {
+      id: 4,
+      icon: "❤️",
+      title: "Heart Health",
+      description: "Helps reduce cholesterol levels and supports cardiovascular health with powerful antioxidants.",
+      gradient: "from-red-50 to-pink-50",
+      iconGradient: "from-red-500 to-pink-500",
+      textColor: "text-red-700",
+      hoverTextColor: "text-red-800",
+      hoverBorder: "hover:border-red-300",
+      linkColor: "text-red-600",
+      detailedInfo: {
+        keyPoints: ["Reduces bad cholesterol (LDL)", "Increases good cholesterol (HDL)", "Antioxidant-rich"],
+        benefits: ["Lowers blood pressure", "Prevents heart disease", "Improves circulation"],
+        howToUse: "1 tablespoon with cinnamon daily"
+      }
+    },
+    {
+      id: 5,
+      icon: "✨",
+      title: "Skin Care",
+      description: "Natural moisturizing and healing properties promote healthy, glowing skin and wound healing.",
+      gradient: "from-purple-50 to-indigo-50",
+      iconGradient: "from-purple-500 to-indigo-500",
+      textColor: "text-purple-700",
+      hoverTextColor: "text-purple-800",
+      hoverBorder: "hover:border-purple-300",
+      linkColor: "text-purple-600",
+      detailedInfo: {
+        keyPoints: ["Natural moisturizer", "Antibacterial healing", "Anti-aging properties"],
+        benefits: ["Treats acne & scars", "Reduces wrinkles", "Heals wounds faster"],
+        howToUse: "Apply as face mask or consume daily"
+      }
+    },
+    {
+      id: 6,
+      icon: "😴",
+      title: "Better Sleep",
+      description: "Promotes restful sleep by supporting melatonin production and stabilizing blood sugar levels at night.",
+      gradient: "from-blue-50 to-cyan-50",
+      iconGradient: "from-blue-500 to-cyan-500",
+      textColor: "text-blue-700",
+      hoverTextColor: "text-blue-800",
+      hoverBorder: "hover:border-blue-300",
+      linkColor: "text-blue-600",
+      detailedInfo: {
+        keyPoints: ["Supports melatonin release", "Stabilizes blood sugar", "Calms nervous system"],
+        benefits: ["Faster sleep onset", "Deeper sleep quality", "Reduces nighttime waking"],
+        howToUse: "Take 1 spoon with warm milk before bed"
+      }
+    }
+  ];
+
+  // Auto-rotate carousel every 2.5 seconds (faster & smoother)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 2500);
+
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
+  return (
+    <div>
+      {/* Hero Section - Fixed Design with Orange Background */}
+      <section className="bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 py-20 md:py-28 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left - Cartoon Character */}
+            <div className="flex justify-center md:justify-start z-10">
+              <img 
+                src="https://i.ibb.co/VqLKJ3T/cartoon-girl.png" 
+                alt="Happy Customer" 
+                className="w-64 md:w-80 lg:w-96 animate-fadeIn"
+                onError={(e) => {
+                  e.target.src = "https://images.pexels.com/photos/4022090/pexels-photo-4022090.jpeg?auto=compress&cs=tinysrgb&w=600";
+                }}
+              />
+            </div>
+            
+            {/* Center - Quote */}
+            <div className="text-center md:text-left z-10">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                "Ye ajwain bada interesting hai, meetha hai lekein ajwain vala taste aa raha hai"
+              </h1>
+              <p className="text-xl md:text-2xl text-white/90 font-medium">
+                — Vineeta
+              </p>
+              
+              {/* Shop Button */}
+              <div className="mt-8">
+                <Link to="/products" className="inline-block bg-white text-orange-600 px-8 py-4 rounded-full text-lg font-bold shadow-xl hover:bg-orange-50 transform hover:scale-105 transition-all duration-300">
+                  � Shop Now
+                </Link>
+              </div>
+            </div>
+          </div>
+          
+          {/* Right - Honey Jar (Absolute positioned) */}
+          <div className="hidden lg:block absolute right-8 top-1/2 transform -translate-y-1/2 z-20">
+            <img 
+              src="https://i.ibb.co/GVqN8qz/honey-jar.png" 
+              alt="Honey Jar" 
+              className="w-72 drop-shadow-2xl animate-float"
+              onError={(e) => {
+                e.target.src = "https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=400";
+              }}
+            />
+          </div>
+        </div>
+        
+        {/* Decorative Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-yellow-300 rounded-full blur-3xl"></div>
+        </div>
+      </section>
+
+      {/* Scrolling Features Bar */}
+      <section className="bg-white py-4 border-y border-gray-200 overflow-hidden">
+        <div className="animate-scroll whitespace-nowrap">
+          <div className="inline-flex items-center space-x-12">
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🐝</span>
+              <span className="font-medium text-gray-700">Focused Bee Conservation</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">✨</span>
+              <span className="font-medium text-gray-700">100% pure, no additives</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🔥</span>
+              <span className="font-medium text-gray-700">No heating to cut corners</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🌾</span>
+              <span className="font-medium text-gray-700">Gentle bee colony</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🌱</span>
+              <span className="font-medium text-gray-700">Sustainable Farming</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">⚡</span>
+              <span className="font-medium text-gray-700">No processing for taste!</span>
+            </div>
+            {/* Duplicate for seamless loop */}
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🐝</span>
+              <span className="font-medium text-gray-700">Focused Bee Conservation</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">✨</span>
+              <span className="font-medium text-gray-700">100% pure, no additives</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🔥</span>
+              <span className="font-medium text-gray-700">No heating to cut corners</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🌾</span>
+              <span className="font-medium text-gray-700">Gentle bee colony</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">🌱</span>
+              <span className="font-medium text-gray-700">Sustainable Farming</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span className="text-2xl">⚡</span>
+              <span className="font-medium text-gray-700">No processing for taste!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-4">Why Choose Our Honey?</h2>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            We are committed to providing you with the purest, most natural honey straight from trusted beekeepers.
+          </p>
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="text-center p-6 rounded-lg hover:bg-honey-50 transition duration-300">
+              <div className="bg-honey-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaLeaf className="text-4xl text-honey-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">100% Organic</h3>
+              <p className="text-gray-600 leading-relaxed">Certified organic honey from pristine environments, free from pesticides and chemicals</p>
+            </div>
+            <div className="text-center p-6 rounded-lg hover:bg-organic-50 transition duration-300">
+              <div className="bg-organic-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaShieldAlt className="text-4xl text-organic-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Lab Tested</h3>
+              <p className="text-gray-600 leading-relaxed">Every batch rigorously tested in certified laboratories for purity and quality assurance</p>
+            </div>
+            <div className="text-center p-6 rounded-lg hover:bg-honey-50 transition duration-300">
+              <div className="bg-honey-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaCertificate className="text-4xl text-honey-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Certified</h3>
+              <p className="text-gray-600 leading-relaxed">FSSAI, Organic India, and international quality certifications for your peace of mind</p>
+            </div>
+            <div className="text-center p-6 rounded-lg hover:bg-organic-50 transition duration-300">
+              <div className="bg-organic-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaTruck className="text-4xl text-organic-600" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Fast Delivery</h3>
+              <p className="text-gray-600 leading-relaxed">Quick, secure, and temperature-controlled delivery to preserve honey freshness</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Statistics Section */}
+      <section className="py-16 bg-gradient-to-r from-honey-500 to-organic-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8 text-center text-white">
+            <div className="p-6">
+              <FaUsers className="text-5xl mx-auto mb-4 opacity-90" />
+              <h3 className="text-4xl font-bold mb-2">10,000+</h3>
+              <p className="text-lg opacity-90">Happy Customers</p>
+            </div>
+            <div className="p-6">
+              <FaAward className="text-5xl mx-auto mb-4 opacity-90" />
+              <h3 className="text-4xl font-bold mb-2">15+</h3>
+              <p className="text-lg opacity-90">Awards Won</p>
+            </div>
+            <div className="p-6">
+              <FaStar className="text-5xl mx-auto mb-4 opacity-90" />
+              <h3 className="text-4xl font-bold mb-2">4.9/5</h3>
+              <p className="text-lg opacity-90">Customer Rating</p>
+            </div>
+            <div className="p-6">
+              <FaCheckCircle className="text-5xl mx-auto mb-4 opacity-90" />
+              <h3 className="text-4xl font-bold mb-2">100%</h3>
+              <p className="text-lg opacity-90">Quality Assured</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Health Benefits Section - Interactive with Expandable Details */}
+      <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-800">Health Benefits of Pure Honey</h2>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto text-lg">
+            Hover over each card to discover detailed information
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {healthBenefits.map((benefit) => (
+              <div
+                key={benefit.id}
+                className={`bg-gradient-to-br ${benefit.gradient} p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border-2 border-transparent ${benefit.hoverBorder} group`}
+                onMouseEnter={() => setHoveredBenefit(benefit.id)}
+                onMouseLeave={() => setHoveredBenefit(null)}
+              >
+                {/* Icon */}
+                <div className={`bg-gradient-to-br ${benefit.iconGradient} text-white w-16 h-16 rounded-full flex items-center justify-center mb-4 text-3xl font-bold shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  {benefit.icon}
+                </div>
+
+                {/* Title */}
+                <h3 className={`text-xl font-bold mb-3 ${benefit.textColor} transition-colors`}>
+                  {benefit.title}
+                </h3>
+
+                {/* Description - Always visible */}
+                <p className="text-gray-700 leading-relaxed mb-4 text-sm">
+                  {benefit.description}
+                </p>
+
+                {/* Expandable Details - Shows on Hover */}
+                <div className={`transition-all duration-500 ${hoveredBenefit === benefit.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+                  <div className="border-t-2 border-gray-300 pt-4 mt-4 space-y-4">
+                    {/* Key Points */}
+                    <div className="bg-white/50 rounded-lg p-3">
+                      <h4 className="font-bold text-gray-800 mb-2 text-sm flex items-center">
+                        <span className="mr-2">🔑</span> Key Points
+                      </h4>
+                      <ul className="space-y-1.5 text-xs text-gray-700">
+                        {benefit.detailedInfo.keyPoints.map((point, idx) => (
+                          <li key={idx} className="flex items-start">
+                            <span className="text-green-600 mr-1.5 font-bold">✓</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Benefits */}
+                    <div className="bg-white/50 rounded-lg p-3">
+                      <h4 className="font-bold text-gray-800 mb-2 text-sm flex items-center">
+                        <span className="mr-2">💫</span> Benefits
+                      </h4>
+                      <ul className="space-y-1.5 text-xs text-gray-700">
+                        {benefit.detailedInfo.benefits.map((point, idx) => (
+                          <li key={idx} className="flex items-start">
+                            <span className="text-blue-600 mr-1.5 font-bold">•</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* How to Use */}
+                    <div className="bg-gradient-to-r from-honey-100 to-organic-100 rounded-lg p-3">
+                      <h4 className="font-bold text-gray-800 mb-1.5 text-sm flex items-center">
+                        <span className="mr-2">📋</span> How to Use
+                      </h4>
+                      <p className="text-xs text-gray-800 font-medium">
+                        {benefit.detailedInfo.howToUse}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Hover Indicator */}
+                <div className={`mt-4 ${benefit.linkColor} font-semibold text-sm transition-opacity duration-300 ${hoveredBenefit === benefit.id ? 'opacity-0' : 'opacity-100'}`}>
+                  Hover to learn more →
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Highlights */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-4">Our Premium Collection</h2>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Explore our range of pure, organic honey varieties - each with unique flavors and health benefits
+          </p>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { 
+                name: 'Pure Forest Honey', 
+                image: 'https://images.pexels.com/photos/4022090/pexels-photo-4022090.jpeg?auto=compress&cs=tinysrgb&w=300',
+                price: '₹349',
+                description: 'Wild honey from deep forests'
+              },
+              { 
+                name: 'Premium Raw Honey', 
+                image: 'https://images.pexels.com/photos/5946075/pexels-photo-5946075.jpeg?auto=compress&cs=tinysrgb&w=300',
+                price: '₹299',
+                description: 'Unfiltered & unpasteurized'
+              },
+              { 
+                name: 'Tulsi Infused Honey', 
+                image: 'https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=300',
+                price: '₹399',
+                description: 'Immunity boosting blend'
+              },
+              { 
+                name: 'Mustard Honey', 
+                image: 'https://images.pexels.com/photos/3622479/pexels-photo-3622479.jpeg?auto=compress&cs=tinysrgb&w=300',
+                price: '₹279',
+                description: 'Light & mild flavor'
+              }
+            ].map((product, index) => (
+              <div key={index} className="card overflow-hidden group hover:scale-105 transition-transform duration-300">
+                <div className="relative overflow-hidden">
+                  <img src={product.image} alt={product.name} className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300" />
+                  <div className="absolute top-2 right-2 bg-honey-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                    New
+                  </div>
+                </div>
+                <div className="p-4">
+                  <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
+                  <p className="text-gray-600 text-sm mb-3">{product.description}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-bold text-honey-600">{product.price}</span>
+                    <div className="flex text-yellow-400">
+                      <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Link to="/products" className="btn-primary inline-flex items-center space-x-2">
+              <span>View All Products</span>
+              <FaChevronRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Testimonials */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-4">What Our Customers Say</h2>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Join thousands of satisfied customers who trust us for pure, organic honey
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-gradient-to-br from-honey-50 to-white p-6 rounded-lg shadow-md border-l-4 border-honey-500">
+              <div className="flex items-center mb-4">
+                <div className="bg-honey-200 w-12 h-12 rounded-full flex items-center justify-center font-bold text-honey-700">
+                  RS
+                </div>
+                <div className="ml-3">
+                  <h4 className="font-semibold">Rajesh Sharma</h4>
+                  <div className="flex text-yellow-400 text-sm">
+                    <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                  </div>
+                </div>
+              </div>
+              <p className="text-gray-700 italic leading-relaxed">
+                "Best quality honey I've ever tasted! The forest honey is absolutely pure and you can taste the difference. My family loves it!"
+              </p>
+            </div>
+            <div className="bg-gradient-to-br from-organic-50 to-white p-6 rounded-lg shadow-md border-l-4 border-organic-500">
+              <div className="flex items-center mb-4">
+                <div className="bg-organic-200 w-12 h-12 rounded-full flex items-center justify-center font-bold text-organic-700">
+                  PM
+                </div>
+                <div className="ml-3">
+                  <h4 className="font-semibold">Priya Mehta</h4>
+                  <div className="flex text-yellow-400 text-sm">
+                    <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                  </div>
+                </div>
+              </div>
+              <p className="text-gray-700 italic leading-relaxed">
+                "I use the Tulsi honey for my kids. It has helped boost their immunity significantly. Highly recommended for health-conscious families!"
+              </p>
+            </div>
+            <div className="bg-gradient-to-br from-amber-50 to-white p-6 rounded-lg shadow-md border-l-4 border-amber-500">
+              <div className="flex items-center mb-4">
+                <div className="bg-amber-200 w-12 h-12 rounded-full flex items-center justify-center font-bold text-amber-700">
+                  AK
+                </div>
+                <div className="ml-3">
+                  <h4 className="font-semibold">Amit Kumar</h4>
+                  <div className="flex text-yellow-400 text-sm">
+                    <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                  </div>
+                </div>
+              </div>
+              <p className="text-gray-700 italic leading-relaxed">
+                "Genuine organic honey with proper lab certificates. Fast delivery and excellent packaging. This is my go-to brand now!"
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Purity Assurance */}
+      <section className="py-16 bg-gradient-to-br from-gray-50 to-honey-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold mb-4">Purity You Can Trust</h2>
+              <p className="text-gray-700 mb-6 text-lg">
+                Our honey undergoes rigorous testing to ensure it's free from any adulteration or harmful substances.
+              </p>
+              <div className="space-y-3">
+                <div className="flex items-start space-x-3 bg-white p-4 rounded-lg shadow-sm">
+                  <span className="text-green-500 text-2xl flex-shrink-0">✓</span>
+                  <div>
+                    <h4 className="font-semibold text-gray-800">No Added Sugar</h4>
+                    <p className="text-gray-600 text-sm">100% natural sweetness from flowers</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3 bg-white p-4 rounded-lg shadow-sm">
+                  <span className="text-green-500 text-2xl flex-shrink-0">✓</span>
+                  <div>
+                    <h4 className="font-semibold text-gray-800">No Artificial Colors or Flavors</h4>
+                    <p className="text-gray-600 text-sm">Pure, natural color and taste</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3 bg-white p-4 rounded-lg shadow-sm">
+                  <span className="text-green-500 text-2xl flex-shrink-0">✓</span>
+                  <div>
+                    <h4 className="font-semibold text-gray-800">No Antibiotics or Chemicals</h4>
+                    <p className="text-gray-600 text-sm">Chemical-free beekeeping practices</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3 bg-white p-4 rounded-lg shadow-sm">
+                  <span className="text-green-500 text-2xl flex-shrink-0">✓</span>
+                  <div>
+                    <h4 className="font-semibold text-gray-800">No Heat Treatment</h4>
+                    <p className="text-gray-600 text-sm">Preserves natural enzymes and nutrients</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3 bg-white p-4 rounded-lg shadow-sm">
+                  <span className="text-green-500 text-2xl flex-shrink-0">✓</span>
+                  <div>
+                    <h4 className="font-semibold text-gray-800">No Adulteration</h4>
+                    <p className="text-gray-600 text-sm">Laboratory verified purity</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white p-8 rounded-lg shadow-lg border-2 border-honey-200">
+              <div className="bg-honey-500 text-white p-4 rounded-lg mb-6">
+                <h3 className="text-2xl font-bold mb-2 flex items-center">
+                  <FaShieldAlt className="mr-3" />
+                  Lab Testing Process
+                </h3>
+              </div>
+              <p className="text-gray-700 mb-6">
+                Every batch of honey is tested in NABL-certified laboratories to ensure highest quality standards:
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="bg-honey-100 text-honey-600 w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">1</div>
+                  <div>
+                    <h4 className="font-semibold">Moisture Content Analysis</h4>
+                    <p className="text-sm text-gray-600">Ensures proper consistency and shelf life</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-honey-100 text-honey-600 w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">2</div>
+                  <div>
+                    <h4 className="font-semibold">Sugar Profile Testing</h4>
+                    <p className="text-sm text-gray-600">Detects any added sweeteners or syrups</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-honey-100 text-honey-600 w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">3</div>
+                  <div>
+                    <h4 className="font-semibold">Antibiotics Residue Check</h4>
+                    <p className="text-sm text-gray-600">Ensures no harmful chemicals present</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-honey-100 text-honey-600 w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">4</div>
+                  <div>
+                    <h4 className="font-semibold">Heavy Metals Screening</h4>
+                    <p className="text-sm text-gray-600">Tests for lead, mercury, and other metals</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-honey-100 text-honey-600 w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">5</div>
+                  <div>
+                    <h4 className="font-semibold">Pollen Analysis</h4>
+                    <p className="text-sm text-gray-600">Verifies floral source and authenticity</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="bg-honey-100 text-honey-600 w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 flex-shrink-0">6</div>
+                  <div>
+                    <h4 className="font-semibold">HMF Level Testing</h4>
+                    <p className="text-sm text-gray-600">Confirms no overheating or aging</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <p className="text-sm text-green-800 font-semibold">
+                  ✓ All test reports available with every purchase
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How to Use Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-center mb-4">Ways to Enjoy Our Honey</h2>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Discover delicious and healthy ways to incorporate pure honey into your daily routine
+          </p>
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="text-center p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg hover:shadow-lg transition duration-300">
+              <div className="text-5xl mb-4">🍵</div>
+              <h3 className="text-lg font-semibold mb-2">Morning Tea/Coffee</h3>
+              <p className="text-gray-600 text-sm">Replace sugar with honey for a healthier, natural sweetness</p>
+            </div>
+            <div className="text-center p-6 bg-gradient-to-br from-green-50 to-teal-50 rounded-lg hover:shadow-lg transition duration-300">
+              <div className="text-5xl mb-4">🥗</div>
+              <h3 className="text-lg font-semibold mb-2">Salad Dressing</h3>
+              <p className="text-gray-600 text-sm">Mix with olive oil and lemon for delicious vinaigrette</p>
+            </div>
+            <div className="text-center p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg hover:shadow-lg transition duration-300">
+              <div className="text-5xl mb-4">🥞</div>
+              <h3 className="text-lg font-semibold mb-2">Breakfast Topping</h3>
+              <p className="text-gray-600 text-sm">Drizzle over pancakes, waffles, or yogurt</p>
+            </div>
+            <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg hover:shadow-lg transition duration-300">
+              <div className="text-5xl mb-4">🥛</div>
+              <h3 className="text-lg font-semibold mb-2">Warm Milk</h3>
+              <p className="text-gray-600 text-sm">Add to warm milk before bed for better sleep</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-gradient-to-r from-honey-500 to-organic-500 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">
+            Experience the Purity of Nature
+          </h2>
+          <p className="text-xl text-white mb-8">
+            Order now and get your first jar of organic honey delivered to your doorstep!
+          </p>
+          <Link to="/products" className="bg-white text-honey-600 hover:bg-gray-100 font-semibold py-3 px-8 rounded-lg transition">
+            Start Shopping
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
