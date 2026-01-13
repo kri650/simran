@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node start.js",
-    "dev": "nodemon start.js"
+    "dev": "nodemon start.js",
+    "seed": "node ./seeders/seed.js"
   },
   "keywords": ["organic", "honey", "ecommerce"],
   "author": "",

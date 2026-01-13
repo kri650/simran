@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: simran-backend
+    env: node
+    branch: main
+    root: backend
+    buildCommand: yarn
+    startCommand: yarn start
+    plan: free
