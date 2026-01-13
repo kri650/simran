@@ -392,3 +392,4 @@ This project demonstrates proficiency in:
 - State management
 - Responsive UI/UX
 - E-commerce workflows
+# simran
